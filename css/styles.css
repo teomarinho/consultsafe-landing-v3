@@ -2076,6 +2076,7 @@ details ol {
   .end-mark {
     position: relative;
     overflow: hidden;
+    contain: strict;
     min-height: 0;
     background: radial-gradient(60% 60% at 50% 45%, #0d2560 0%, rgba(13, 37, 96, 0) 100%);
     border-radius: 50%;
