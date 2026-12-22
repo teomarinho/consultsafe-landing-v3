@@ -1414,13 +1414,12 @@ details ol {
   }
 
   .pront .shot {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+    padding: 8px;
   }
 
   .pront .shot img {
-    min-width: 680px;
-    max-width: none;
+    width: 100%;
+    height: auto;
   }
 
   .hero-3d {
