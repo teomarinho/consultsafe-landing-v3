@@ -120,19 +120,19 @@ a {
 }
 
 .max-8ch {
-  max-width: 8ch;
+  max-width: 22ch;
 }
 
 .max-12ch {
-  max-width: 12ch;
+  max-width: 22ch;
 }
 
 .max-14ch {
-  max-width: 14ch;
+  max-width: 24ch;
 }
 
 .max-15ch {
-  max-width: 15ch;
+  max-width: 24ch;
 }
 
 .lead--flush {
@@ -265,7 +265,7 @@ a {
   background: var(--navy);
   color: var(--white);
   border-radius: 0 0 56px 56px;
-  padding: 140px 0 80px;
+  padding: 124px 0 56px;
   position: relative;
   overflow: hidden;
 }
@@ -308,14 +308,14 @@ a {
   font-size: clamp(19px, 1.9vw, 24px);
   line-height: 1.4;
   color: #c5d2ee;
-  max-width: 30ch;
+  max-width: 44ch;
 }
 
 .hero .cta {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  margin-top: 34px;
+  margin-top: 28px;
 }
 
 .hero-grid {
@@ -565,7 +565,7 @@ a {
 
 /* ---------- Seções e tipografia ---------- */
 section {
-  padding: clamp(70px, 9vw, 130px) 0;
+  padding: clamp(56px, 6.5vw, 88px) 0;
 }
 
 .eyebrow {
@@ -577,35 +577,35 @@ section {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  margin-bottom: 26px;
+  margin-bottom: 18px;
 }
 
 h2.big {
   font-weight: 600;
   font-size: clamp(34px, 4.8vw, 68px);
-  line-height: 0.95;
-  letter-spacing: -0.042em;
-  max-width: 13ch;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  max-width: 22ch;
 }
 
 h2.mid {
   font-weight: 600;
   font-size: clamp(30px, 3.6vw, 50px);
-  line-height: 1;
+  line-height: 1.02;
   letter-spacing: -0.035em;
-  max-width: 16ch;
+  max-width: 22ch;
 }
 
 .lead {
-  font-size: clamp(18px, 1.7vw, 22px);
-  line-height: 1.45;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.48;
   color: var(--muted);
-  max-width: 44ch;
-  margin-top: 24px;
+  max-width: 60ch;
+  margin-top: 16px;
 }
 
 .head {
-  margin-bottom: clamp(40px, 5vw, 72px);
+  margin-bottom: clamp(28px, 3.5vw, 42px);
 }
 
 /* ---------- Bento: Quatro frentes ---------- */
@@ -617,12 +617,12 @@ h2.mid {
 
 .room {
   border-radius: 28px;
-  padding: clamp(26px, 3vw, 40px);
+  padding: clamp(24px, 2.8vw, 36px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 30px;
-  min-height: 420px;
+  gap: 22px;
+  min-height: 290px;
   overflow: hidden;
   position: relative;
   transition: transform 0.3s ease;
@@ -634,7 +634,7 @@ h2.mid {
 
 .room h3 {
   font-weight: 600;
-  font-size: clamp(28px, 3vw, 40px);
+  font-size: clamp(26px, 2.8vw, 36px);
   line-height: 1.05;
   letter-spacing: -0.03em;
 }
@@ -642,8 +642,8 @@ h2.mid {
 .room p {
   font-size: 17px;
   color: var(--ink-soft);
-  margin-top: 12px;
-  max-width: 34ch;
+  margin-top: 10px;
+  max-width: 48ch;
 }
 
 .room .num {
@@ -824,8 +824,8 @@ h2.mid {
 /* ---------- Dia clínico: cartões empilháveis ---------- */
 .day {
   display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: clamp(30px, 5vw, 80px);
+  grid-template-columns: 0.78fr 1.22fr;
+  gap: clamp(24px, 3.5vw, 56px);
   align-items: start;
 }
 
@@ -842,13 +842,13 @@ h2.mid {
 .card {
   position: sticky;
   border-radius: 32px;
-  padding: clamp(26px, 3vw, 42px);
-  min-height: 290px;
+  padding: clamp(24px, 2.5vw, 34px);
+  min-height: 215px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 24px;
+  gap: 16px;
+  margin-bottom: 16px;
   transition: transform 0.3s ease;
 }
 
@@ -877,10 +877,10 @@ h2.mid {
 }
 
 .card p {
-  font-size: 18px;
+  font-size: 17px;
   color: var(--ink-soft);
-  margin-top: 10px;
-  max-width: 38ch;
+  margin-top: 8px;
+  max-width: 52ch;
 }
 
 .card .who {
@@ -1197,12 +1197,12 @@ h2.mid {
 
 .role {
   border-radius: 28px;
-  padding: 30px;
-  min-height: 300px;
+  padding: 26px;
+  min-height: 220px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 26px;
+  gap: 18px;
   transition: transform 0.3s ease;
 }
 
@@ -1293,16 +1293,16 @@ h2.mid {
   background: var(--navy);
   color: var(--white);
   border-radius: 56px 56px 0 0;
-  padding: clamp(80px, 10vw, 150px) 0 60px;
-  margin-top: 40px;
+  padding: clamp(64px, 7vw, 96px) 0 48px;
+  margin-top: 24px;
 }
 
 .end h2 {
   font-weight: 600;
   font-size: clamp(36px, 6vw, 84px);
-  line-height: 0.92;
-  letter-spacing: -0.045em;
-  max-width: 12ch;
+  line-height: 0.96;
+  letter-spacing: -0.042em;
+  max-width: 20ch;
 }
 
 .end h2 .o {
@@ -1314,7 +1314,7 @@ h2.mid {
   flex-wrap: wrap;
   gap: 16px;
   align-items: center;
-  margin-top: 44px;
+  margin-top: 32px;
 }
 
 .end .mail {
@@ -1327,8 +1327,8 @@ h2.mid {
   flex-wrap: wrap;
   gap: 24px 60px;
   justify-content: space-between;
-  margin-top: 90px;
-  padding-top: 34px;
+  margin-top: 56px;
+  padding-top: 28px;
   border-top: 1px solid rgba(255, 255, 255, 0.18);
   font-size: 15px;
   color: #9fb0d6;
