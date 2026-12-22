@@ -1,590 +1,492 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ConsultSafe: a consulta completa, da marcação ao documento assinado</title>
-<meta name="description" content="Agenda, consulta e prontuário conectados em uma única plataforma para clínicas e consultórios. Uma solução Medsafe.">
-<meta name="theme-color" content="#071436">
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,500&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}
-html,body{margin:0}
-:root{
-  --navy:#071436; --navy2:#0D1F52; --orange:#FCAA47; --orange-d:#F29A2E;
-  --canvas:#EAF0F8; --ink:#071436; --muted:#4A5873; --white:#fff;
-  --mint:#D2F2E3; --sky:#CCF0F8; --peach:#FFEDE8; --cream:#FAF7E8; --sage:#E4F7EE; --amber:#FDEBCB; --blue:#C9D8F5;
-  --gut:clamp(20px,4vw,56px);
-  --sans:"DM Sans","Segoe UI",system-ui,sans-serif;
-}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
-body{font-family:var(--sans);font-feature-settings:"ss03";font-size:18px;line-height:1.5;color:var(--ink);background:var(--canvas);overflow-x:clip}
-h1,h2,h3,h4,p,ul,ol,figure{margin:0}
-ul,ol{padding:0;list-style:none}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:8px}
-.wrap{max-width:1280px;margin:0 auto;padding:0 var(--gut)}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ConsultSafe: a consulta completa, da marcação ao documento assinado</title>
+  <meta name="description" content="Agenda, consulta e prontuário conectados em uma única plataforma para clínicas e consultórios. Uma solução Medsafe.">
+  <meta name="theme-color" content="#071436">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 
-/* ---------- botões ---------- */
-.btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 30px;border-radius:40px;font:600 17px/1 var(--sans);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease}
-.btn--cta{background:var(--orange);color:var(--navy)}
-.btn--cta:hover{background:#FFBE6E;transform:translateY(-3px) scale(1.02)}
-.btn--cta:active{transform:none}
-.btn--ghost{border-color:currentColor;color:#fff;background:transparent}
-.btn--ghost:hover{background:#fff;color:var(--navy);transform:translateY(-3px)}
-.btn--ghost.dark{color:var(--navy)}
-.btn--ghost.dark:hover{background:var(--navy);color:#fff}
-.btn svg{width:20px;height:20px;transition:transform .2s}
-.btn:hover svg{transform:translateX(4px)}
+  <meta property="og:title" content="ConsultSafe: a consulta completa">
+  <meta property="og:description" content="Agenda, consulta e prontuário conectados em uma única plataforma para clínicas e consultórios. Uma solução Medsafe.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/foto-paciente.jpg">
 
-/* ---------- nav ---------- */
-.nav{position:fixed;top:14px;left:0;right:0;z-index:50;pointer-events:none}
-.nav .wrap{display:flex;justify-content:center;position:relative}
-.nav-brand{pointer-events:auto;position:absolute;left:var(--gut);top:0;height:60px;display:flex;align-items:center;background:#fff;border-radius:48px;padding:0 22px;box-shadow:0 8px 30px -12px rgba(7,20,54,.35);transition:transform .2s}
-.nav-brand:hover{transform:translateY(-2px)}
-.nav-brand img{height:30px;width:auto}
-
-.nav-in{pointer-events:auto;display:flex;align-items:center;gap:6px;background:#fff;border-radius:48px;padding:8px 8px 8px 22px;box-shadow:0 8px 30px -12px rgba(7,20,54,.35);max-width:100%}
-.nav-in .logo{display:flex;align-items:center;margin-right:14px}
-.nav-in .logo img{height:22px;width:auto;filter:brightness(0)}
-.nav-in a.l{font-size:15px;font-weight:500;text-decoration:none;padding:10px 14px;border-radius:30px;transition:background .2s}
-.nav-in a.l:hover{background:var(--canvas)}
-.nav-in .btn{height:44px;padding:0 22px;font-size:15px;margin-left:6px}
-
-/* ---------- hero ---------- */
-.hero{background:var(--navy);color:#fff;border-radius:0 0 56px 56px;padding:150px 0 0;position:relative;overflow:hidden}
-.hero-3d{position:absolute;z-index:0;right:-17vw;top:70px;width:min(52vw,800px);height:auto;pointer-events:none;filter:drop-shadow(0 40px 60px rgba(0,0,0,.45));animation:spin3d 9s ease-in-out infinite}
-@keyframes spin3d{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-18px) rotate(3deg)}}
-.hero .wrap{position:relative;z-index:1}
-.hero .tag{display:inline-flex;gap:10px;align-items:center;background:rgba(255,255,255,.1);border-radius:30px;padding:9px 18px;font-size:15px;font-weight:500}
-.hero .tag i{width:9px;height:9px;border-radius:50%;background:var(--orange)}
-.hero h1{font-weight:600;font-size:clamp(54px,11.6vw,176px);line-height:.9;letter-spacing:-.05em;margin:28px 0 44px}
-.hero h1 .o{color:var(--orange)}
-.hero .sub{font-size:clamp(19px,1.9vw,24px);line-height:1.4;color:#C5D2EE;max-width:34ch}
-.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-.hero-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:50px;align-items:end}.hero-card-wrap{position:relative}
-.hero-card{background:var(--sky);color:var(--navy);border-radius:32px 32px 0 0;padding:22px 22px 0;transform:translateY(0);transition:transform .4s ease}
-.hero-card:hover{transform:translateY(-8px)}
-.hero-card .bar{display:flex;gap:7px;margin-bottom:14px}
-.hero-card .bar i{width:11px;height:11px;border-radius:50%;background:rgba(7,20,54,.25)}
-.hero-card img{border-radius:18px 18px 0 0;width:100%}
-.hero-copy{padding-bottom:70px}.hero-copy .sub{max-width:30ch}
-.float{position:absolute;z-index:3;background:#fff;color:var(--navy);border-radius:20px;padding:14px 18px;font-size:15px;font-weight:500;box-shadow:0 18px 40px -16px rgba(0,0,0,.5);display:flex;gap:12px;align-items:center;animation:bob 5s ease-in-out infinite}
-.float b{display:block;font-size:13px;font-weight:600;color:var(--muted)}
-.float .dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;flex:none}
-.f1{left:-70px;top:70px}.f1 .dot{background:var(--orange)}
-.f2{right:-18px;top:150px;animation-delay:-2.4s}.f2 .dot{background:var(--mint)}
-
-@keyframes bob{50%{transform:translateY(-10px)}}
-
-/* ---------- marquee ---------- */
-.marq{overflow:hidden;padding:34px 0;white-space:nowrap}
-.marq-track{display:inline-flex;gap:48px;animation:marq 32s linear infinite;font-weight:600;font-size:clamp(28px,4vw,52px);letter-spacing:-.03em}
-.marq-track span{display:inline-flex;align-items:center;gap:48px}
-.marq-track span::after{content:"";width:16px;height:16px;border-radius:50%;background:var(--orange)}
-.marq:hover .marq-track{animation-play-state:paused}
-@keyframes marq{to{transform:translateX(-50%)}}
-
-/* ---------- seções ---------- */
-section{padding:clamp(70px,9vw,130px) 0}
-.eyebrow{display:inline-block;background:#fff;border-radius:30px;padding:8px 18px;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:26px}
-h2.big{font-weight:600;font-size:clamp(42px,7.4vw,108px);line-height:.95;letter-spacing:-.042em;max-width:13ch}
-h2.mid{font-weight:600;font-size:clamp(36px,5.2vw,72px);line-height:1;letter-spacing:-.035em;max-width:16ch}
-.lead{font-size:clamp(18px,1.7vw,22px);line-height:1.45;color:var(--muted);max-width:44ch;margin-top:24px}
-.head{margin-bottom:clamp(40px,5vw,72px)}
-
-/* bento */
-.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
-.room{border-radius:28px;padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:30px;min-height:420px;overflow:hidden;position:relative;transition:transform .3s ease}
-.room:hover{transform:translateY(-6px)}
-.room h3{font-weight:600;font-size:clamp(28px,3vw,40px);line-height:1.05;letter-spacing:-.03em}
-.room p{font-size:17px;color:#2B3A5A;margin-top:12px;max-width:34ch}
-.room .num{font-size:15px;font-weight:600;opacity:.7;margin-bottom:12px;display:block}
-.r1{grid-column:span 7;background:var(--mint)}
-.r2{grid-column:span 5;background:var(--sky)}
-.r3{grid-column:span 5;background:var(--cream)}
-.r4{grid-column:span 7;background:var(--peach)}
-.ui{background:#fff;border-radius:18px;padding:16px;box-shadow:0 10px 30px -18px rgba(7,20,54,.5);font-size:15px}
-.ui+.ui{margin-top:10px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 4px}
-.row+.row{border-top:1px solid #E5EAF2}
-.pill{font-size:13px;font-weight:600;border-radius:20px;padding:5px 12px;background:var(--amber)}
-.pill.g{background:var(--mint)}.pill.b{background:var(--sky)}
-.tv{background:var(--navy);color:#fff;border-radius:18px;padding:22px}
-.tv small{color:#9FB0D6;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-.tv b{display:block;font-size:34px;font-weight:600;letter-spacing:-.03em;margin-top:6px}
-.tv span{color:var(--orange);font-weight:600}
-.steps-mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.steps-mini div{background:#fff;border-radius:14px;padding:12px;font-size:13px;line-height:1.25;font-weight:500}
-.steps-mini div b{display:block;color:var(--orange-d);font-size:12px;margin-bottom:6px}
-.steps-mini div.on{background:var(--navy);color:#fff}
-.sig{display:flex;align-items:center;gap:12px}
-.sig .seal{width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--orange);display:grid;place-items:center;flex:none}
-.sig .seal svg{width:22px;height:22px}
-
-/* números */
-.dark{background:var(--navy);color:#fff;border-radius:56px;margin:0 clamp(8px,1.4vw,20px)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.stat{border-top:2px solid rgba(255,255,255,.25);padding-top:26px}
-.stat .n{font-weight:600;font-size:clamp(64px,9.4vw,140px);line-height:.9;letter-spacing:-.05em;color:var(--orange)}
-.stat h3{font-weight:600;font-size:24px;line-height:1.15;letter-spacing:-.02em;margin:22px 0 12px}
-.stat p{color:#B8C6E5;font-size:16px;line-height:1.5}
-.stat .res{margin-top:22px;background:rgba(255,255,255,.08);border-radius:18px;padding:16px 18px;font-size:16px;color:#fff}
-.stat .res b{color:var(--orange)}
-.src{margin-top:48px;color:#8FA2CB;font-size:14px;max-width:80ch}
-
-/* dia clínico: cartões empilhados */
-.day{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,80px);align-items:start}
-.day-head{position:sticky;top:110px}
-.stack{display:grid;gap:0}
-.card{position:sticky;border-radius:32px;padding:clamp(26px,3vw,42px);min-height:290px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;margin-bottom:24px;transition:transform .3s}
-.card:nth-child(1){top:110px;background:var(--mint)}
-.card:nth-child(2){top:126px;background:var(--sky)}
-.card:nth-child(3){top:142px;background:var(--cream)}
-.card:nth-child(4){top:158px;background:var(--peach)}
-.card:nth-child(5){top:174px;background:var(--sage)}
-.card:nth-child(6){top:190px;background:var(--blue)}
-.card:nth-child(7){top:206px;background:var(--amber)}
-.card:nth-child(8){top:222px;background:#fff}
-.card .k{font-weight:600;font-size:clamp(70px,9vw,120px);line-height:.8;letter-spacing:-.06em;color:rgba(7,20,54,.9)}
-.card h3{font-weight:600;font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;line-height:1}
-.card p{font-size:18px;color:#2B3A5A;margin-top:10px;max-width:38ch}
-.card .who{align-self:flex-start;background:rgba(255,255,255,.75);border-radius:30px;padding:7px 16px;font-size:14px;font-weight:600}
-.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-
-/* IA */
-.ia{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.ia .a{background:var(--sky);border-radius:36px;padding:clamp(28px,3.4vw,52px);display:flex;flex-direction:column;justify-content:space-between;gap:36px}
-.ia .a img{border-radius:20px;box-shadow:0 18px 40px -22px rgba(7,20,54,.6)}
-.ia .b{display:grid;gap:20px}
-.ia .b>div{border-radius:30px;padding:clamp(24px,3vw,38px)}
-.ia .b h3{font-weight:600;font-size:clamp(24px,2.6vw,34px);line-height:1.05;letter-spacing:-.03em}
-.ia .b p{margin-top:10px;font-size:17px;color:#2B3A5A}
-.ia .b>div:nth-child(1){background:var(--cream)}
-.ia .b>div:nth-child(2){background:var(--mint)}
-.ia .b>div:nth-child(3){background:var(--peach)}
-.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
-.chip{background:#fff;border-radius:40px;padding:14px 26px;font-size:clamp(18px,2vw,26px);font-weight:600;letter-spacing:-.02em;transition:transform .2s,background .2s}
-.chip:hover{transform:translateY(-4px);background:var(--orange)}
-.sec-doc .panel{background:var(--navy);color:#fff;border-radius:36px;padding:clamp(28px,4vw,56px);margin-top:28px;display:grid;grid-template-columns:1fr 1.3fr;gap:36px;align-items:center}
-.panel h3{font-weight:600;font-size:clamp(30px,3.6vw,52px);line-height:1;letter-spacing:-.035em}
-.panel ol{display:grid;grid-template-columns:1fr 1fr;gap:14px;counter-reset:k}
-.panel li{counter-increment:k;background:rgba(255,255,255,.08);border-radius:20px;padding:18px 20px;font-size:16px}
-.panel li::before{content:counter(k);display:block;font-weight:700;color:var(--orange);font-size:28px;letter-spacing:-.03em;margin-bottom:6px}
-.panel .note{grid-column:1/-1;color:#B8C6E5;font-size:15px}
-
-/* paciente */
-.pat{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
-.pat .ph{background:var(--sage);border-radius:36px;padding:clamp(24px,3vw,44px);display:grid;gap:14px;align-content:center}
-.notif{background:#fff;border-radius:22px;padding:16px 20px;display:flex;gap:14px;align-items:center;box-shadow:0 14px 34px -22px rgba(7,20,54,.55);transition:transform .25s}
-.notif:hover{transform:translateX(8px)}
-.notif .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:700;flex:none}
-.notif b{display:block;font-size:17px;letter-spacing:-.01em}
-.notif span{font-size:15px;color:var(--muted)}
-.pat .tx{background:#fff;border-radius:36px;padding:clamp(28px,3.4vw,52px)}
-.pat .tx ul{display:grid;gap:18px;margin-top:30px}
-.pat .tx li{font-size:18px;padding-left:34px;position:relative}
-.pat .tx li::before{content:"";position:absolute;left:0;top:7px;width:18px;height:18px;border-radius:50%;background:var(--orange)}
-.pat .tx li b{font-weight:600}
-.pat .photo{grid-column:1/-1;border-radius:36px;overflow:hidden;max-height:460px}
-.pat .photo img{width:100%;height:460px;object-fit:cover;object-position:50% 40%;transition:transform .6s}
-.pat .photo:hover img{transform:scale(1.03)}
-
-/* prontuário */
-.pront{background:var(--peach);border-radius:48px;padding:clamp(28px,4vw,64px);display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
-.pront ul{display:grid;gap:14px;margin-top:28px}
-.pront li{background:#fff;border-radius:20px;padding:16px 20px;font-size:17px}
-.pront li b{font-weight:600}
-.pront .shot{background:#fff;border-radius:24px;padding:12px;box-shadow:0 30px 60px -30px rgba(7,20,54,.5);transition:transform .4s}
-.pront .shot:hover{transform:translateY(-8px) rotate(0)}
-.pront .shot img{border-radius:14px}
-
-/* perfis */
-.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.role{border-radius:28px;padding:30px;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;gap:26px;transition:transform .3s}
-.role:hover{transform:translateY(-8px)}
-.role:nth-child(1){background:var(--mint)}.role:nth-child(2){background:var(--sky)}.role:nth-child(3){background:var(--cream)}.role:nth-child(4){background:var(--peach)}
-.role .tg{align-self:flex-start;background:#fff;border-radius:30px;padding:6px 14px;font-size:13px;font-weight:600}
-.role h3{font-weight:600;font-size:32px;letter-spacing:-.03em;line-height:1}
-.role p{font-size:16px;margin-top:12px;color:#2B3A5A}
-
-/* medir */
-.meas{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.mc{background:#fff;border-radius:30px;padding:34px;display:flex;flex-direction:column;gap:14px}
-.mc .q{font-weight:600;font-size:clamp(70px,8vw,110px);line-height:.8;letter-spacing:-.06em;color:var(--orange)}
-.mc h3{font-weight:600;font-size:28px;letter-spacing:-.03em;line-height:1.05}
-.mc h4{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:8px}
-.mc p{font-size:17px}
-.honest{margin-top:26px;font-size:16px;color:var(--muted);max-width:70ch}
-
-/* fecho */
-.end{background:var(--navy);color:#fff;border-radius:56px 56px 0 0;padding:clamp(80px,10vw,150px) 0 60px;margin-top:40px}
-.end h2{font-weight:600;font-size:clamp(46px,9vw,136px);line-height:.92;letter-spacing:-.045em;max-width:12ch}
-.end h2 .o{color:var(--orange)}
-.end .cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:44px}
-.end .mail{color:#C5D2EE;font-size:18px}
-.foot{display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between;margin-top:90px;padding-top:34px;border-top:1px solid rgba(255,255,255,.18);font-size:15px;color:#9FB0D6}
-.foot img{height:28px;margin-bottom:14px}
-details{margin-top:28px;font-size:14px;color:#8FA2CB}
-summary{cursor:pointer;color:#C5D2EE;font-weight:500}
-details ol{margin:12px 0 0 18px;list-style:decimal;display:grid;gap:6px;max-width:110ch}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-
-@media (max-width:1000px){
-  .nav-in a.l{display:none}
-  .hero-grid,.day,.ia,.pat,.pront,.sec-doc .panel{grid-template-columns:1fr}
-  .day-head{position:static}
-  .bento{grid-template-columns:1fr}
-  .bento .room{grid-column:auto!important;min-height:0}
-  .stats,.meas{grid-template-columns:1fr}
-  .roles{grid-template-columns:1fr 1fr}
-  .float{display:none}
-  .pat .photo{max-height:none}
-  .pat .photo img{height:auto;aspect-ratio:1500/880;object-fit:cover;object-position:62% 40%}
-  .hero-3d{width:90vw;right:-48vw;top:90px;opacity:.55}
-  .hero-copy{padding-bottom:20px}
-  .card{position:static!important}
-}
-@media (max-width:620px){
-  body{font-size:17px}
-  .hero{padding-top:110px;border-radius:0 0 36px 36px}
-  .roles,.panel ol,.steps-mini{grid-template-columns:1fr 1fr}
-  .roles{grid-template-columns:1fr}
-  .panel ol{grid-template-columns:1fr}
-  .btn{width:100%;justify-content:center}
-  .nav-in .btn{width:auto;white-space:nowrap;height:42px;padding:0 16px;font-size:14px;margin-left:0}
-  .nav-in{gap:10px;padding:6px 6px 6px 16px}
-  .nav-in .logo{margin-right:0}
-  .pill{white-space:nowrap}
-  .pront .shot{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .pront .shot img{min-width:680px;max-width:none}
-  .hero-3d{opacity:.4!important}
-  .row{flex-wrap:wrap}
-  .nav-in{padding-left:16px}
-  .dark{border-radius:36px}
-  .end{border-radius:36px 36px 0 0}
-  .hero-card{border-radius:24px 24px 0 0}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .rv{opacity:1;transform:none}
-  html{scroll-behavior:auto}
-}
-</style>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-<header class="nav">
-  <div class="wrap"><div class="nav-in">
-    <a class="logo" href="#topo" aria-label="ConsultSafe"><img src="assets/logo-consultsafe-branco.png" alt="ConsultSafe" width="128" height="22"></a>
-    <a class="l" href="#frentes">Plataforma</a>
-    <a class="l" href="#dia">Atendimento</a>
-    <a class="l" href="#ia">IA clínica</a>
-    <a class="l" href="#documentos">Documentos</a>
-    <a class="btn btn--cta" href="#contato">Falar com a Medsafe</a>
-  </div></div>
-</header>
+  <header class="nav">
+    <div class="wrap">
+      <nav class="nav-in" aria-label="Navegação principal">
+        <a class="logo" href="#topo" aria-label="ConsultSafe, início">
+          <img src="assets/logo-consultsafe-branco.png" alt="ConsultSafe" width="128" height="22">
+        </a>
+        <a class="l" href="#frentes">Plataforma</a>
+        <a class="l" href="#dia">Atendimento</a>
+        <a class="l" href="#ia">IA clínica</a>
+        <a class="l" href="#documentos">Documentos</a>
+        <a class="btn btn--cta" href="#contato">Falar com a Medsafe</a>
+      </nav>
+    </div>
+  </header>
 
-<main id="topo">
+  <main id="topo">
 
-<!-- HERO -->
-<div class="hero">
-  <img class="hero-3d" src="assets/logo-3d.png" width="661" height="666" alt="" aria-hidden="true">
-  <div class="wrap">
-    <span class="tag"><i></i>Uma solução Medsafe</span>
-    <h1>A consulta <span class="o">completa.</span></h1>
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <p class="sub">Agenda, consulta e prontuário conectados em uma única plataforma, para clínicas e consultórios.</p>
-        <div class="cta">
-          <a class="btn btn--cta" href="#contato">Falar com a Medsafe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn--ghost" href="#dia">Ver o dia clínico</a>
+    <!-- HERO -->
+    <div class="hero">
+      <img class="hero-3d" src="assets/logo-3d.png" width="661" height="666" alt="" aria-hidden="true">
+      <div class="wrap">
+        <span class="tag"><i></i>Uma solução Medsafe</span>
+        <h1>A consulta <span class="o">completa.</span></h1>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="sub">Agenda, consulta e prontuário conectados em uma única plataforma, para clínicas e consultórios.</p>
+            <div class="cta">
+              <a class="btn btn--cta" href="#contato">
+                Falar com a Medsafe
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
+              <a class="btn btn--ghost" href="#dia">Ver o dia clínico</a>
+            </div>
+          </div>
+
+          <div class="hero-card-wrap">
+            <div class="float f1">
+              <span class="dot" aria-hidden="true">✓</span>
+              <div>
+                <b>Chegada registrada</b>
+                Paciente entra na fila
+              </div>
+            </div>
+            <div class="float f2">
+              <span class="dot" aria-hidden="true">✦</span>
+              <div>
+                <b>Resumo disponível</b>
+                Pronto para revisão
+              </div>
+            </div>
+            <div class="hero-card">
+              <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <img src="assets/tela-atender.jpg" width="1600" height="976" alt="Tela Atender do ConsultSafe, com o próximo paciente e os atendimentos do dia">
+            </div>
+          </div>
         </div>
       </div>
-      <div class="hero-card-wrap">
-        <div class="float f1"><span class="dot">✓</span><div><b>Chegada registrada</b>Paciente entra na fila</div></div>
-        <div class="float f2"><span class="dot">✦</span><div><b>Resumo disponível</b>Pronto para revisão</div></div>
-        <div class="hero-card">
-          <div class="bar"><i></i><i></i><i></i></div>
-          <img src="assets/tela-atender.jpg" width="1600" height="976" alt="Tela Atender do ConsultSafe, com o próximo paciente e os atendimentos do dia">
+    </div>
+
+    <!-- FAIXA CONTÍNUA -->
+    <div class="marq" aria-hidden="true">
+      <div class="marq-track">
+        <span>Agenda</span><span>Atendimento</span><span>IA clínica</span><span>Documentos</span>
+        <span>Agenda</span><span>Atendimento</span><span>IA clínica</span><span>Documentos</span>
+        <span>Agenda</span><span>Atendimento</span><span>IA clínica</span><span>Documentos</span>
+        <span>Agenda</span><span>Atendimento</span><span>IA clínica</span><span>Documentos</span>
+      </div>
+    </div>
+
+    <!-- QUATRO FRENTES -->
+    <section id="frentes">
+      <div class="wrap">
+        <div class="head rv">
+          <span class="eyebrow">A plataforma</span>
+          <h2 class="big">Quatro frentes, uma base.</h2>
+          <p class="lead">Recepção, médico, direção e paciente usam o mesmo registro. Cada etapa alimenta a seguinte.</p>
+        </div>
+
+        <div class="bento">
+          <article class="room r1 rv">
+            <div>
+              <span class="num">01</span>
+              <h3>Agenda e recepção</h3>
+              <p>Marcação, encaixe, lista de espera, chegada e fila da recepção.</p>
+            </div>
+            <div class="ui">
+              <div class="row"><span>Consulta presencial</span><span class="pill">Não confirmada</span></div>
+              <div class="row"><span>Encaixe</span><span class="pill b">Horário livre</span></div>
+              <div class="row"><span>Lista de espera</span><span class="pill g">Aviso de vaga</span></div>
+            </div>
+          </article>
+
+          <article class="room r2 rv">
+            <div>
+              <span class="num">02</span>
+              <h3>Consulta</h3>
+              <p>Presencial ou teleconsulta, com painel de chamada na sala de espera.</p>
+            </div>
+            <div class="tv">
+              <small>Painel da sala de espera</small>
+              <b>Lúcia D.</b>
+              <span>Consultório 1</span>
+            </div>
+          </article>
+
+          <article class="room r3 rv">
+            <div>
+              <span class="num">03</span>
+              <h3>IA clínica</h3>
+              <p>Transcrição, resumo clínico e comparação com as anotações do médico.</p>
+            </div>
+            <div class="steps-mini">
+              <div><b>01</b>Processando áudio</div>
+              <div><b>02</b>Transcrevendo</div>
+              <div><b>03</b>Estruturando</div>
+              <div class="on"><b>04</b>Resumo clínico</div>
+            </div>
+          </article>
+
+          <article class="room r4 rv">
+            <div>
+              <span class="num">04</span>
+              <h3>Documentos</h3>
+              <p>Receita, atestado, exames e laudo, com assinatura ICP-Brasil.</p>
+            </div>
+            <div class="ui">
+              <div class="row">
+                <div class="sig">
+                  <span class="seal" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" />
+                      <path d="M9 12l2 2 4-4" />
+                    </svg>
+                  </span>
+                  <div>
+                    <b>Receituário</b><br>
+                    <span class="sub-muted">Assinado com ICP-Brasil</span>
+                  </div>
+                </div>
+                <span class="pill g">PDF assinado</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEMA E DADOS -->
+    <section class="dark" id="problema">
+      <div class="wrap">
+        <div class="head rv">
+          <span class="eyebrow eyebrow--dark">Onde a clínica perde tempo</span>
+          <h2 class="big max-15ch">Faltas, retrabalho e horas fora da consulta.</h2>
+        </div>
+
+        <div class="stats">
+          <article class="stat rv">
+            <div class="n" data-count="38.6" data-dec="1" data-suf="%">38,6%</div>
+            <h3>de faltas em consultas especializadas</h3>
+            <p>Taxa medida na região metropolitana do Espírito Santo, entre 2014 e 2016, acima da média mundial de 23% [1].</p>
+            <p class="res"><b>No ConsultSafe:</b> lembrete antecipado e na véspera, lista de espera e aviso de vaga aberta.</p>
+          </article>
+
+          <article class="stat rv">
+            <div class="n" data-count="51.8" data-dec="1" data-suf="%">51,8%</div>
+            <h3>da jornada no prontuário eletrônico</h3>
+            <p>Em estudo com 142 médicos de família nos EUA: 5,9 de 11,4 horas por dia, com 1,4 hora depois do expediente [2].</p>
+            <p class="res"><b>No ConsultSafe:</b> transcrição e resumo por IA ao final da consulta, para o médico revisar.</p>
+          </article>
+
+          <article class="stat rv">
+            <div class="n" data-count="34" data-dec="0" data-suf="%">34%</div>
+            <h3>dos estabelecimentos com agenda online</h3>
+            <p>Proporção de estabelecimentos de saúde do Brasil que ofereciam marcação pela internet em 2025 [3].</p>
+            <p class="res"><b>No ConsultSafe:</b> agendamento pelo link da clínica ou pelo aplicativo, com até 60 dias de antecedência.</p>
+          </article>
+        </div>
+
+        <p class="src">Os números de faltas vêm do SUS, onde os registros são públicos. O estudo de prontuário é norte-americano. Referências completas no rodapé.</p>
+      </div>
+    </section>
+
+    <!-- DIA CLÍNICO (8 ETAPAS) -->
+    <section id="dia">
+      <div class="wrap day">
+        <div class="day-head rv">
+          <span class="eyebrow">O dia clínico</span>
+          <h2 class="big max-8ch">Oito etapas.</h2>
+          <p class="lead">Da marcação ao retorno. Cada etapa gera o registro que a próxima usa, sem digitação repetida.</p>
+        </div>
+
+        <div class="stack">
+          <article class="card">
+            <div class="top"><span class="k">01</span><span class="who">Recepção ou paciente</span></div>
+            <div><h3>Cadastro</h3><p>Pela recepção, pelo link público ou pelo próprio paciente. O acesso é sempre pelo e-mail.</p></div>
+          </article>
+          <article class="card">
+            <div class="top"><span class="k">02</span><span class="who">Recepção, médico ou paciente</span></div>
+            <div><h3>Agendamento</h3><p>Horário livre ou encaixe, presencial ou telechamada, particular ou plano de saúde.</p></div>
+          </article>
+          <article class="card">
+            <div class="top"><span class="k">03</span><span class="who">Sistema</span></div>
+            <div><h3>Lembrete</h3><p>De 2 a 30 dias antes e na véspera, com as orientações do atendimento.</p></div>
+          </article>
+          <article class="card">
+            <div class="top"><span class="k">04</span><span class="who">Recepção</span></div>
+            <div><h3>Chegada</h3><p>Registrar a chegada coloca o paciente no fim da fila e avisa o médico.</p></div>
+          </article>
+          <article class="card">
+            <div class="top"><span class="k">05</span><span class="who">Médico</span></div>
+            <div><h3>Chamada</h3><p>O painel da TV mostra nome abreviado, consultório e médico.</p></div>
+          </article>
+          <article class="card">
+            <div class="top"><span class="k">06</span><span class="who">Médico</span></div>
+            <div><h3>Consulta</h3><p>Presencial ou teleconsulta, com ou sem IA, decidido pelo médico ao iniciar.</p></div>
+          </article>
+          <article class="card">
+            <div class="top"><span class="k">07</span><span class="who">Médico</span></div>
+            <div><h3>Resumo e documentos</h3><p>Resumo clínico para revisão; receita, atestado, pedido de exames e laudo.</p></div>
+          </article>
+          <article class="card">
+            <div class="top"><span class="k">08</span><span class="who">Sistema</span></div>
+            <div><h3>Retorno</h3><p>Marcado no primeiro horário livre do prazo escolhido, ou enviado à lista de espera.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- IA CLÍNICA -->
+    <section id="ia" class="sec-tight">
+      <div class="wrap">
+        <div class="head rv">
+          <span class="eyebrow">IA clínica</span>
+          <h2 class="big max-14ch">Resumo pronto para o médico revisar.</h2>
+        </div>
+
+        <div class="ia">
+          <div class="a rv">
+            <p class="lead lead--flush">Com IA, a consulta é transcrita e resumida ao final. O médico revisa, edita e decide o que fica no prontuário.</p>
+            <img src="assets/tela-resumo-ia.jpg" width="1600" height="480" alt="Etapas da tela Gerando resumo com IA: processando áudio, transcrevendo, extraindo dados e gerando o resumo clínico" loading="lazy">
+          </div>
+
+          <div class="b">
+            <div class="rv">
+              <h3>Revisão pelo médico</h3>
+              <p>Resumo por seções ou relatório corrido. Só o médico do atendimento altera o resumo.</p>
+            </div>
+            <div class="rv">
+              <h3>Comparar com as anotações</h3>
+              <p>Em cada campo divergente, o médico escolhe a versão da IA ou a sua.</p>
+            </div>
+            <div class="rv">
+              <h3>Sem IA, sem gravação</h3>
+              <p>O médico decide ao iniciar. Se algo falha, o atendimento abre com as notas digitadas e o áudio pode ser reprocessado.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCUMENTOS -->
+    <section id="documentos" class="sec-doc sec-tight">
+      <div class="wrap">
+        <div class="head rv">
+          <span class="eyebrow">Documentos</span>
+          <h2 class="big max-14ch">Seis documentos, um só lugar.</h2>
+          <p class="lead">Criados durante a consulta ou depois. Todos saem em PDF com o cabeçalho da clínica.</p>
+        </div>
+
+        <div class="chips rv">
+          <span class="chip">Receituário</span>
+          <span class="chip">Pedido de exames</span>
+          <span class="chip">Atestado</span>
+          <span class="chip">Laudo</span>
+          <span class="chip">Declaração</span>
+          <span class="chip">Risco perioperatório</span>
+        </div>
+
+        <div class="panel rv">
+          <div><h3>Assinatura digital ICP-Brasil.</h3></div>
+          <ol>
+            <li>Ligar “Assinar digitalmente” no documento</li>
+            <li>Escolher o provedor, como VIDaaS ou gov.br</li>
+            <li>Autorizar no provedor e voltar ao sistema</li>
+            <li>Posicionar a assinatura no PDF</li>
+          </ol>
+          <p class="note">Exige CPF e CRM no cadastro do médico e certificado do próprio CPF. Cada assinatura tem custo. O documento ganha o selo “PDF assinado”.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACIENTE -->
+    <section id="paciente">
+      <div class="wrap">
+        <div class="head rv">
+          <span class="eyebrow">O paciente</span>
+          <h2 class="big max-12ch">No celular, sem complicação.</h2>
+        </div>
+
+        <div class="pat">
+          <div class="ph rv">
+            <div class="notif">
+              <span class="ic ic--amber">1</span>
+              <div><b>Lembrete com orientações</b><span>Aviso antecipado e na véspera</span></div>
+            </div>
+            <div class="notif">
+              <span class="ic ic--sky">2</span>
+              <div><b>Teleconsulta guiada</b><span>Checklist de preparo e sala de vídeo</span></div>
+            </div>
+            <div class="notif">
+              <span class="ic ic--peach">3</span>
+              <div><b>Resumo em linguagem simples</b><span>Sem o prontuário técnico</span></div>
+            </div>
+            <div class="notif">
+              <span class="ic ic--mint">4</span>
+              <div><b>Documentos e chat</b><span>Com o médico, com envio de fotos e arquivos</span></div>
+            </div>
+          </div>
+
+          <div class="tx rv">
+            <h2 class="mid max-12ch">Agenda até 60 dias à frente.</h2>
+            <ul>
+              <li><b>Agendar e cancelar</b> escolhendo clínica, especialidade, médico, dia e horário.</li>
+              <li><b>Android, iOS e navegador:</b> o mesmo acesso, pelo e-mail.</li>
+              <li><b>Documentos assinados</b> sempre à mão no histórico.</li>
+            </ul>
+          </div>
+
+          <div class="photo rv">
+            <img src="assets/foto-teleconsulta.jpg" width="1500" height="880" alt="Médico em teleconsulta por vídeo na tela de um tablet" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRONTUÁRIO -->
+    <section class="sec-tight">
+      <div class="wrap">
+        <div class="pront rv">
+          <div>
+            <span class="eyebrow">Gestão</span>
+            <h2 class="mid">Todo o histórico em uma linha do tempo.</h2>
+            <ul>
+              <li><b>Alertas no topo:</b> alergias, comorbidades, medicamentos e hábitos.</li>
+              <li><b>Resumir prontuário</b> com IA, editável e exportável em PDF.</li>
+              <li><b>Busca</b> por nome, nome social, CPF, telefone ou e-mail.</li>
+            </ul>
+          </div>
+          <div class="shot">
+            <img src="assets/tela-prontuario.jpg" width="1600" height="790" alt="Prontuário do paciente no ConsultSafe com alertas, comorbidades, medicamentos em uso e linha do tempo" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERFIS -->
+    <section id="perfis">
+      <div class="wrap">
+        <div class="head rv">
+          <span class="eyebrow">Acessos</span>
+          <h2 class="big max-12ch">Quatro perfis.</h2>
+          <p class="lead">Cada pessoa vê e executa só o que o perfil permite. Apenas o administrador troca o perfil de uma conta.</p>
+        </div>
+
+        <div class="roles">
+          <article class="role rv">
+            <span class="tg">Web</span>
+            <div><h3>Administrador</h3><p>Cria organizações, ativa unidades, vincula médicos e recepcionistas e configura o painel da TV.</p></div>
+          </article>
+          <article class="role rv">
+            <span class="tg">Web</span>
+            <div><h3>Recepção</h3><p>Cadastra pacientes, marca consultas e registra a chegada. Vê a agenda de todos os médicos das suas unidades.</p></div>
+          </article>
+          <article class="role rv">
+            <span class="tg">Web e app</span>
+            <div><h3>Médico</h3><p>Atende, gera resumo e documentos. Se atende em mais de uma unidade, escolhe a unidade ao entrar.</p></div>
+          </article>
+          <article class="role rv">
+            <span class="tg">Web e app</span>
+            <div><h3>Paciente</h3><p>Marca e cancela a própria consulta, faz teleconsulta, abre documentos e conversa com o médico.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INDICADORES -->
+    <section class="sec-tight">
+      <div class="wrap">
+        <div class="head rv">
+          <span class="eyebrow">Resultados</span>
+          <h2 class="big max-14ch">Três indicadores para medir.</h2>
+          <p class="lead">O ConsultSafe ainda não tem resultados publicados de uso em clínicas. A implantação começa por uma linha de base, medida antes e depois com o mesmo método.</p>
+        </div>
+
+        <div class="meas">
+          <article class="mc rv">
+            <span class="q">01</span>
+            <h3>Taxa de faltas</h3>
+            <h4>O que mede</h4>
+            <p>A parcela das marcações que terminam na situação Faltou.</p>
+            <h4>Como medir</h4>
+            <p>Contagem mensal na Agenda do dia, dividindo as faltas pelo total de marcações.</p>
+          </article>
+          <article class="mc rv">
+            <span class="q">02</span>
+            <h3>Tempo de registro por consulta</h3>
+            <h4>O que mede</h4>
+            <p>Os minutos dedicados ao prontuário e aos documentos depois de encerrar a consulta.</p>
+            <h4>Como medir</h4>
+            <p>Amostra cronometrada de consultas com IA e sem IA, nas mesmas especialidades.</p>
+          </article>
+          <article class="mc rv">
+            <span class="q">03</span>
+            <h3>Espera na recepção</h3>
+            <h4>O que mede</h4>
+            <p>O intervalo entre a chegada do paciente e o início da consulta.</p>
+            <h4>Como medir</h4>
+            <p>Registro do horário de chegada e do início da consulta em uma amostra de dias.</p>
+          </article>
+        </div>
+
+        <p class="honest">Recomendação: medir por pelo menos um mês antes da implantação e repetir no mesmo período do ano seguinte, para afastar o efeito sazonal.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer class="end" id="contato">
+    <div class="wrap">
+      <h2>Menos tempo com sistemas, <span class="o">mais tempo com o paciente.</span></h2>
+      <div class="cta">
+        <a class="btn btn--cta" href="mailto:suporte@medsafebrasil.com.br?subject=ConsultSafe">
+          Falar com a Medsafe
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+        <span class="mail">suporte@medsafebrasil.com.br</span>
+      </div>
+
+      <details>
+        <summary>Fontes dos dados</summary>
+        <ol>
+          <li>Beltrame SM et al. Absenteísmo de usuários como fator de desperdício: desafio para sustentabilidade em sistema universal de saúde. Saúde em Debate, 2019;43(123):1015-1030.</li>
+          <li>Arndt BG et al. Tethered to the EHR: Primary Care Physician Workload Assessment Using EHR Event Log Data and Time-Motion Observations. Ann Fam Med, 2017;15(5):419-426.</li>
+          <li>CGI.br, NIC.br, Cetic.br. Pesquisa TIC Saúde 2025, resumo executivo, 2026.</li>
+        </ol>
+      </details>
+
+      <div class="foot">
+        <div>
+          <img src="assets/logo-consultsafe-branco.png" alt="ConsultSafe" width="163" height="28"><br>
+          Gestão do atendimento para clínicas e consultórios.
+        </div>
+        <div>
+          ConsultSafe é uma solução Medsafe<br>
+          © 2026 Medsafe
         </div>
       </div>
     </div>
-  </div>
-</div>
-<!-- MARQUEE -->
-<div class="marq" aria-hidden="true">
-  <div class="marq-track">
-    <span>Agenda</span><span>Atendimento</span><span>IA clínica</span><span>Documentos</span><span>Agenda</span><span>Atendimento</span><span>IA clínica</span><span>Documentos</span>
-    <span>Agenda</span><span>Atendimento</span><span>IA clínica</span><span>Documentos</span><span>Agenda</span><span>Atendimento</span><span>IA clínica</span><span>Documentos</span>
-  </div>
-</div>
+  </footer>
 
-<!-- FRENTES -->
-<section id="frentes">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow">A plataforma</span>
-      <h2 class="big">Quatro frentes, uma base.</h2>
-      <p class="lead">Recepção, médico, direção e paciente usam o mesmo registro. Cada etapa alimenta a seguinte.</p>
-    </div>
-    <div class="bento">
-      <article class="room r1 rv">
-        <div><span class="num">01</span><h3>Agenda e recepção</h3><p>Marcação, encaixe, lista de espera, chegada e fila da recepção.</p></div>
-        <div class="ui">
-          <div class="row"><span>Consulta presencial</span><span class="pill">Não confirmada</span></div>
-          <div class="row"><span>Encaixe</span><span class="pill b">Horário livre</span></div>
-          <div class="row"><span>Lista de espera</span><span class="pill g">Aviso de vaga</span></div>
-        </div>
-      </article>
-      <article class="room r2 rv">
-        <div><span class="num">02</span><h3>Consulta</h3><p>Presencial ou teleconsulta, com painel de chamada na sala de espera.</p></div>
-        <div class="tv"><small>Painel da sala de espera</small><b>Lúcia D.</b><span>Consultório 1</span></div>
-      </article>
-      <article class="room r3 rv">
-        <div><span class="num">03</span><h3>IA clínica</h3><p>Transcrição, resumo clínico e comparação com as anotações do médico.</p></div>
-        <div class="steps-mini"><div><b>01</b>Processando áudio</div><div><b>02</b>Transcrevendo</div><div><b>03</b>Estruturando</div><div class="on"><b>04</b>Resumo clínico</div></div>
-      </article>
-      <article class="room r4 rv">
-        <div><span class="num">04</span><h3>Documentos</h3><p>Receita, atestado, exames e laudo, com assinatura ICP-Brasil.</p></div>
-        <div class="ui">
-          <div class="row"><div class="sig"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Receituário</b><br><span style="color:var(--muted);font-size:14px">Assinado com ICP-Brasil</span></div></div><span class="pill g">PDF assinado</span></div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- NÚMEROS -->
-<section class="dark" id="problema">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow" style="color:var(--navy)">Onde a clínica perde tempo</span>
-      <h2 class="big" style="max-width:15ch">Faltas, retrabalho e horas fora da consulta.</h2>
-    </div>
-    <div class="stats">
-      <article class="stat rv">
-        <div class="n" data-count="38.6" data-dec="1" data-suf="%">38,6%</div>
-        <h3>de faltas em consultas especializadas</h3>
-        <p>Taxa medida na região metropolitana do Espírito Santo, entre 2014 e 2016, acima da média mundial de 23% [1].</p>
-        <p class="res"><b>No ConsultSafe:</b> lembrete antecipado e na véspera, lista de espera e aviso de vaga aberta.</p>
-      </article>
-      <article class="stat rv">
-        <div class="n" data-count="51.8" data-dec="1" data-suf="%">51,8%</div>
-        <h3>da jornada no prontuário eletrônico</h3>
-        <p>Em estudo com 142 médicos de família nos EUA: 5,9 de 11,4 horas por dia, com 1,4 hora depois do expediente [2].</p>
-        <p class="res"><b>No ConsultSafe:</b> transcrição e resumo por IA ao final da consulta, para o médico revisar.</p>
-      </article>
-      <article class="stat rv">
-        <div class="n" data-count="34" data-dec="0" data-suf="%">34%</div>
-        <h3>dos estabelecimentos com agenda online</h3>
-        <p>Proporção de estabelecimentos de saúde do Brasil que ofereciam marcação pela internet em 2025 [3].</p>
-        <p class="res"><b>No ConsultSafe:</b> agendamento pelo link da clínica ou pelo aplicativo, com até 60 dias de antecedência.</p>
-      </article>
-    </div>
-    <p class="src">Os números de faltas vêm do SUS, onde os registros são públicos. O estudo de prontuário é norte-americano. Referências completas no rodapé.</p>
-  </div>
-</section>
-
-<!-- DIA CLÍNICO -->
-<section id="dia">
-  <div class="wrap day">
-    <div class="day-head rv">
-      <span class="eyebrow">O dia clínico</span>
-      <h2 class="big" style="max-width:8ch">Oito etapas.</h2>
-      <p class="lead">Da marcação ao retorno. Cada etapa gera o registro que a próxima usa, sem digitação repetida.</p>
-    </div>
-    <div class="stack">
-      <article class="card"><div class="top"><span class="k">01</span><span class="who">Recepção ou paciente</span></div><div><h3>Cadastro</h3><p>Pela recepção, pelo link público ou pelo próprio paciente. O acesso é sempre pelo e-mail.</p></div></article>
-      <article class="card"><div class="top"><span class="k">02</span><span class="who">Recepção, médico ou paciente</span></div><div><h3>Agendamento</h3><p>Horário livre ou encaixe, presencial ou telechamada, particular ou plano de saúde.</p></div></article>
-      <article class="card"><div class="top"><span class="k">03</span><span class="who">Sistema</span></div><div><h3>Lembrete</h3><p>De 2 a 30 dias antes e na véspera, com as orientações do atendimento.</p></div></article>
-      <article class="card"><div class="top"><span class="k">04</span><span class="who">Recepção</span></div><div><h3>Chegada</h3><p>Registrar a chegada coloca o paciente no fim da fila e avisa o médico.</p></div></article>
-      <article class="card"><div class="top"><span class="k">05</span><span class="who">Médico</span></div><div><h3>Chamada</h3><p>O painel da TV mostra nome abreviado, consultório e médico.</p></div></article>
-      <article class="card"><div class="top"><span class="k">06</span><span class="who">Médico</span></div><div><h3>Consulta</h3><p>Presencial ou teleconsulta, com ou sem IA, decidido pelo médico ao iniciar.</p></div></article>
-      <article class="card"><div class="top"><span class="k">07</span><span class="who">Médico</span></div><div><h3>Resumo e documentos</h3><p>Resumo clínico para revisão; receita, atestado, pedido de exames e laudo.</p></div></article>
-      <article class="card"><div class="top"><span class="k">08</span><span class="who">Sistema</span></div><div><h3>Retorno</h3><p>Marcado no primeiro horário livre do prazo escolhido, ou enviado à lista de espera.</p></div></article>
-    </div>
-  </div>
-</section>
-
-<!-- IA -->
-<section id="ia" style="padding-top:20px">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow">IA clínica</span>
-      <h2 class="big" style="max-width:14ch">Resumo pronto para o médico revisar.</h2>
-    </div>
-    <div class="ia">
-      <div class="a rv">
-        <p class="lead" style="margin:0;color:#2B3A5A">Com IA, a consulta é transcrita e resumida ao final. O médico revisa, edita e decide o que fica no prontuário.</p>
-        <img src="assets/tela-resumo-ia.jpg" width="1600" height="480" alt="Etapas da tela Gerando resumo com IA: processando áudio, transcrevendo, extraindo dados e gerando o resumo clínico" loading="lazy">
-      </div>
-      <div class="b">
-        <div class="rv"><h3>Revisão pelo médico</h3><p>Resumo por seções ou relatório corrido. Só o médico do atendimento altera o resumo.</p></div>
-        <div class="rv"><h3>Comparar com as anotações</h3><p>Em cada campo divergente, o médico escolhe a versão da IA ou a sua.</p></div>
-        <div class="rv"><h3>Sem IA, sem gravação</h3><p>O médico decide ao iniciar. Se algo falha, o atendimento abre com as notas digitadas e o áudio pode ser reprocessado.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- DOCUMENTOS -->
-<section id="documentos" class="sec-doc" style="padding-top:20px">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow">Documentos</span>
-      <h2 class="big" style="max-width:14ch">Seis documentos, um só lugar.</h2>
-      <p class="lead">Criados durante a consulta ou depois. Todos saem em PDF com o cabeçalho da clínica.</p>
-    </div>
-    <div class="chips rv">
-      <span class="chip">Receituário</span><span class="chip">Pedido de exames</span><span class="chip">Atestado</span><span class="chip">Laudo</span><span class="chip">Declaração</span><span class="chip">Risco perioperatório</span>
-    </div>
-    <div class="panel rv">
-      <div><h3>Assinatura digital ICP-Brasil.</h3></div>
-      <ol>
-        <li>Ligar “Assinar digitalmente” no documento</li>
-        <li>Escolher o provedor, como VIDaaS ou gov.br</li>
-        <li>Autorizar no provedor e voltar ao sistema</li>
-        <li>Posicionar a assinatura no PDF</li>
-      </ol>
-      <p class="note">Exige CPF e CRM no cadastro do médico e certificado do próprio CPF. Cada assinatura tem custo. O documento ganha o selo “PDF assinado”.</p>
-    </div>
-  </div>
-</section>
-
-<!-- PACIENTE -->
-<section id="paciente">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow">O paciente</span>
-      <h2 class="big" style="max-width:12ch">No celular, sem complicação.</h2>
-    </div>
-    <div class="pat">
-      <div class="ph rv">
-        <div class="notif"><span class="ic" style="background:var(--amber)">1</span><div><b>Lembrete com orientações</b><span>Aviso antecipado e na véspera</span></div></div>
-        <div class="notif"><span class="ic" style="background:var(--sky)">2</span><div><b>Teleconsulta guiada</b><span>Checklist de preparo e sala de vídeo</span></div></div>
-        <div class="notif"><span class="ic" style="background:var(--peach)">3</span><div><b>Resumo em linguagem simples</b><span>Sem o prontuário técnico</span></div></div>
-        <div class="notif"><span class="ic" style="background:var(--mint)">4</span><div><b>Documentos e chat</b><span>Com o médico, com envio de fotos e arquivos</span></div></div>
-      </div>
-      <div class="tx rv">
-        <h2 class="mid" style="max-width:12ch">Agenda até 60 dias à frente.</h2>
-        <ul>
-          <li><b>Agendar e cancelar</b> escolhendo clínica, especialidade, médico, dia e horário.</li>
-          <li><b>Android, iOS e navegador:</b> o mesmo acesso, pelo e-mail.</li>
-          <li><b>Documentos assinados</b> sempre à mão no histórico.</li>
-        </ul>
-      </div>
-      <div class="photo rv"><img src="assets/foto-teleconsulta.jpg" width="1500" height="880" alt="Médico em teleconsulta por vídeo na tela de um tablet" loading="lazy"></div>
-    </div>
-  </div>
-</section>
-
-<!-- PRONTUÁRIO -->
-<section style="padding-top:20px">
-  <div class="wrap">
-    <div class="pront rv">
-      <div>
-        <span class="eyebrow">Gestão</span>
-        <h2 class="mid">Todo o histórico em uma linha do tempo.</h2>
-        <ul>
-          <li><b>Alertas no topo:</b> alergias, comorbidades, medicamentos e hábitos.</li>
-          <li><b>Resumir prontuário</b> com IA, editável e exportável em PDF.</li>
-          <li><b>Busca</b> por nome, nome social, CPF, telefone ou e-mail.</li>
-        </ul>
-      </div>
-      <div class="shot"><img src="assets/tela-prontuario.jpg" width="1600" height="790" alt="Prontuário do paciente no ConsultSafe com alertas, comorbidades, medicamentos em uso e linha do tempo" loading="lazy"></div>
-    </div>
-  </div>
-</section>
-
-<!-- PERFIS -->
-<section id="perfis">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow">Acessos</span>
-      <h2 class="big" style="max-width:12ch">Quatro perfis.</h2>
-      <p class="lead">Cada pessoa vê e executa só o que o perfil permite. Apenas o administrador troca o perfil de uma conta.</p>
-    </div>
-    <div class="roles">
-      <article class="role rv"><span class="tg">Web</span><div><h3>Administrador</h3><p>Cria organizações, ativa unidades, vincula médicos e recepcionistas e configura o painel da TV.</p></div></article>
-      <article class="role rv"><span class="tg">Web</span><div><h3>Recepção</h3><p>Cadastra pacientes, marca consultas e registra a chegada. Vê a agenda de todos os médicos das suas unidades.</p></div></article>
-      <article class="role rv"><span class="tg">Web e app</span><div><h3>Médico</h3><p>Atende, gera resumo e documentos. Se atende em mais de uma unidade, escolhe a unidade ao entrar.</p></div></article>
-      <article class="role rv"><span class="tg">Web e app</span><div><h3>Paciente</h3><p>Marca e cancela a própria consulta, faz teleconsulta, abre documentos e conversa com o médico.</p></div></article>
-    </div>
-  </div>
-</section>
-
-<!-- MEDIR -->
-<section style="padding-top:20px">
-  <div class="wrap">
-    <div class="head rv">
-      <span class="eyebrow">Resultados</span>
-      <h2 class="big" style="max-width:14ch">Três indicadores para medir.</h2>
-      <p class="lead">O ConsultSafe ainda não tem resultados publicados de uso em clínicas. A implantação começa por uma linha de base, medida antes e depois com o mesmo método.</p>
-    </div>
-    <div class="meas">
-      <article class="mc rv"><span class="q">01</span><h3>Taxa de faltas</h3><h4>O que mede</h4><p>A parcela das marcações que terminam na situação Faltou.</p><h4>Como medir</h4><p>Contagem mensal na Agenda do dia, dividindo as faltas pelo total de marcações.</p></article>
-      <article class="mc rv"><span class="q">02</span><h3>Tempo de registro por consulta</h3><h4>O que mede</h4><p>Os minutos dedicados ao prontuário e aos documentos depois de encerrar a consulta.</p><h4>Como medir</h4><p>Amostra cronometrada de consultas com IA e sem IA, nas mesmas especialidades.</p></article>
-      <article class="mc rv"><span class="q">03</span><h3>Espera na recepção</h3><h4>O que mede</h4><p>O intervalo entre a chegada do paciente e o início da consulta.</p><h4>Como medir</h4><p>Registro do horário de chegada e do início da consulta em uma amostra de dias.</p></article>
-    </div>
-    <p class="honest">Recomendação: medir por pelo menos um mês antes da implantação e repetir no mesmo período do ano seguinte, para afastar o efeito sazonal.</p>
-  </div>
-</section>
-
-</main>
-
-<!-- FECHO -->
-<footer class="end" id="contato">
-  <div class="wrap">
-    <h2>Menos tempo com sistemas, <span class="o">mais tempo com o paciente.</span></h2>
-    <div class="cta">
-      <a class="btn btn--cta" href="mailto:suporte@medsafebrasil.com.br?subject=ConsultSafe">Falar com a Medsafe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <span class="mail">suporte@medsafebrasil.com.br</span>
-    </div>
-    <details>
-      <summary>Fontes dos dados</summary>
-      <ol>
-        <li>Beltrame SM et al. Absenteísmo de usuários como fator de desperdício: desafio para sustentabilidade em sistema universal de saúde. Saúde em Debate, 2019;43(123):1015-1030.</li>
-        <li>Arndt BG et al. Tethered to the EHR: Primary Care Physician Workload Assessment Using EHR Event Log Data and Time-Motion Observations. Ann Fam Med, 2017;15(5):419-426.</li>
-        <li>CGI.br, NIC.br, Cetic.br. Pesquisa TIC Saúde 2025, resumo executivo, 2026.</li>
-      </ol>
-    </details>
-    <div class="foot">
-      <div><img src="assets/logo-consultsafe-branco.png" alt="ConsultSafe" width="163" height="28"><br>Gestão do atendimento para clínicas e consultórios.</div>
-      <div>ConsultSafe é uma solução Medsafe<br>© 2026 Medsafe</div>
-    </div>
-  </div>
-</footer>
-
-<script>
-(function(){
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // revelar ao entrar na tela
-  var els=document.querySelectorAll('.rv');
-  if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});}
-  else{
-    var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{threshold:.12});
-    els.forEach(function(e,i){e.style.transitionDelay=((i%3)*70)+'ms';io.observe(e)});
-  }
-  // contagem nos números
-  function fmt(v,d){return v.toFixed(d).replace('.',',')}
-  var cs=document.querySelectorAll('[data-count]');
-  if(!reduce&&'IntersectionObserver' in window){
-    var co=new IntersectionObserver(function(es){es.forEach(function(x){
-      if(!x.isIntersecting)return; co.unobserve(x.target);
-      var el=x.target,to=parseFloat(el.dataset.count),d=+el.dataset.dec,suf=el.dataset.suf||'',t0=performance.now(),dur=1400;
-      (function step(t){var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(to*e,d)+suf;if(p<1)requestAnimationFrame(step);})(t0);
-    })},{threshold:.5});
-    cs.forEach(function(e){co.observe(e)});
-  }
-})();
-</script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
