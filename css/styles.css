@@ -2064,6 +2064,8 @@ details ol {
 
 /* ---------- Isotipo 3D no rodapé (desktop) ---------- */
 .glifo {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -2072,6 +2074,9 @@ details ol {
 }
 @media (min-width: 1001px) {
   .end-mark {
+    position: relative;
+    overflow: hidden;
+    min-height: 0;
     background: radial-gradient(60% 60% at 50% 45%, #0d2560 0%, rgba(13, 37, 96, 0) 100%);
     border-radius: 50%;
     max-width: 340px;
