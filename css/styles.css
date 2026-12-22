@@ -1703,3 +1703,10 @@ details ol {
     padding-bottom: 40px;
   }
 }
+
+/* ---------- Desktop: sobe notebook e tablet um pouco ---------- */
+@media (min-width: 1001px) {
+  .devices {
+    transform: translateY(-26px);
+  }
+}
