@@ -254,7 +254,7 @@ a {
   background: var(--navy);
   color: var(--white);
   border-radius: 0 0 56px 56px;
-  padding: 150px 0 0;
+  padding: 140px 0 80px;
   position: relative;
   overflow: hidden;
 }
@@ -283,10 +283,10 @@ a {
 
 .hero h1 {
   font-weight: 600;
-  font-size: clamp(38px, 6.2vw, 88px);
+  font-size: clamp(40px, 5.6vw, 80px);
   line-height: 0.98;
   letter-spacing: -0.04em;
-  margin: 26px 0 36px;
+  margin: 24px 0 28px;
 }
 
 .hero h1 .o {
@@ -309,13 +309,13 @@ a {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: 50px;
-  align-items: end;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 40px;
+  align-items: center;
 }
 
 .hero-copy {
-  padding-bottom: 70px;
+  padding-bottom: 0;
 }
 
 .hero-card-wrap {
@@ -1659,5 +1659,47 @@ details ol {
 @media (max-width: 1000px) {
   .book {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Ajuste: tablet com a tela inteira ---------- */
+.devices {
+  padding-bottom: 56px;
+}
+.dev-laptop {
+  width: 90%;
+  margin-left: 0;
+}
+.dev-tablet {
+  width: 54%;
+  right: 0;
+  bottom: 0;
+}
+.dev-tablet img {
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: contain;
+}
+.dev-phone {
+  display: none;
+}
+@media (max-width: 1000px) {
+  .hero {
+    padding: 120px 0 56px;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .dev-laptop {
+    width: 100%;
+  }
+  .dev-tablet {
+    width: 58%;
+    right: 0;
+    bottom: 0;
+  }
+  .devices {
+    padding-bottom: 40px;
   }
 }
