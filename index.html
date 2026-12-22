@@ -82,10 +82,19 @@
     <!-- QUATRO FRENTES -->
     <section id="frentes">
       <div class="wrap">
-        <div class="head rv">
+        <div class="head head--split rv">
+          <div class="head-txt">
           <span class="eyebrow">A plataforma</span>
           <h2 class="big">Quatro frentes, uma base.</h2>
           <p class="lead">Recepção, médico, direção e paciente usam o mesmo registro. Cada etapa alimenta a seguinte.</p>
+          </div>
+          <div class="aside aside-hub" aria-hidden="true">
+            <span class="hub-core"><img src="assets/simbolo-medsafe.png" alt="" width="34" height="29"><b>Mesmo registro</b></span>
+            <span class="hub-n n1">Recepção</span>
+            <span class="hub-n n2">Médico</span>
+            <span class="hub-n n3">Direção</span>
+            <span class="hub-n n4">Paciente</span>
+          </div>
         </div>
 
         <div class="bento">
@@ -119,13 +128,11 @@
             <div>
               <span class="num">03</span>
               <h3>IA clínica</h3>
-              <p>Transcrição, resumo clínico e comparação com as anotações do médico.</p>
+              <p>Transcrição da consulta e resumo estruturado para o médico revisar e confirmar.</p>
             </div>
-            <div class="steps-mini">
-              <div><b>01</b>Processando áudio</div>
-              <div><b>02</b>Transcrevendo</div>
-              <div><b>03</b>Estruturando</div>
-              <div class="on"><b>04</b>Resumo clínico</div>
+            <div class="ui">
+              <div class="row"><span>Transcrição e resumo</span><span class="pill g">Resumo disponível</span></div>
+              <div class="row"><span>Comparar anotações</span><span class="pill b">Decisão do médico</span></div>
             </div>
           </article>
 
@@ -160,9 +167,19 @@
     <!-- PROBLEMA E DADOS -->
     <section class="dark" id="problema">
       <div class="wrap">
-        <div class="head rv">
+        <div class="head head--split rv">
+          <div class="head-txt">
           <span class="eyebrow eyebrow--dark">Onde a clínica perde tempo</span>
           <h2 class="big max-15ch">Faltas, retrabalho e horas fora da consulta.</h2>
+          </div>
+          <div class="aside aside-resp">
+            <p class="aside-k">Como o ConsultSafe responde</p>
+            <ul>
+              <li><i aria-hidden="true"></i>Lembrete antecipado e na véspera</li>
+              <li><i aria-hidden="true"></i>Lista de espera e aviso de vaga aberta</li>
+              <li><i aria-hidden="true"></i>Resumo por IA ao final da consulta</li>
+            </ul>
+          </div>
         </div>
 
         <div class="stats">
@@ -199,6 +216,9 @@
           <span class="eyebrow">O dia clínico</span>
           <h2 class="big max-8ch">Oito etapas.</h2>
           <p class="lead">Da marcação ao retorno. Cada etapa gera o registro que a próxima usa, sem digitação repetida.</p>
+          <ol class="day-idx" aria-hidden="true">
+            <li>Cadastro</li><li>Agendamento</li><li>Lembrete</li><li>Chegada</li><li>Chamada</li><li>Consulta</li><li>Resumo e documentos</li><li>Retorno</li>
+          </ol>
         </div>
 
         <div class="stack">
@@ -241,14 +261,26 @@
     <!-- IA CLÍNICA -->
     <section id="ia" class="sec-tight">
       <div class="wrap">
-        <div class="head rv">
+        <div class="head head--split rv">
+          <div class="head-txt">
           <span class="eyebrow">IA clínica</span>
           <h2 class="big max-14ch">Resumo pronto para o médico revisar.</h2>
+          </div>
+          <div class="aside aside-flow">
+            <p class="aside-k">Ao encerrar a consulta</p>
+            <ol>
+              <li class="done"><i aria-hidden="true"></i>Processando áudio</li>
+              <li class="done"><i aria-hidden="true"></i>Transcrevendo</li>
+              <li class="now"><i aria-hidden="true"></i>Extraindo dados</li>
+              <li><i aria-hidden="true"></i>Gerando o resumo clínico</li>
+            </ol>
+          </div>
         </div>
 
         <div class="ia">
           <div class="a rv">
             <p class="lead lead--flush">Com IA, a consulta é transcrita e resumida ao final. O médico revisa, edita e decide o que fica no prontuário.</p>
+            <div class="ia-tags" aria-hidden="true"><span>Resumo por seções</span><span>Relatório corrido</span><span>Revisão do médico</span><span>Comparação com as notas</span></div>
             <img src="assets/tela-resumo-ia.jpg" width="1600" height="480" alt="Etapas da tela Gerando resumo com IA: processando áudio, transcrevendo, extraindo dados e gerando o resumo clínico" loading="lazy">
           </div>
 
@@ -273,19 +305,28 @@
     <!-- DOCUMENTOS -->
     <section id="documentos" class="sec-doc sec-tight">
       <div class="wrap">
-        <div class="head rv">
+        <div class="head head--split rv">
+          <div class="head-txt">
           <span class="eyebrow">Documentos</span>
           <h2 class="big max-14ch">Seis documentos, um só lugar.</h2>
           <p class="lead">Criados durante a consulta ou depois. Todos saem em PDF com o cabeçalho da clínica.</p>
+          </div>
+          <div class="aside aside-doc" aria-hidden="true">
+            <div class="sheet">
+              <span class="sh-h"><img src="assets/simbolo-medsafe.png" alt="" width="22" height="19">Cabeçalho da clínica</span>
+              <span class="ln w1"></span><span class="ln w2"></span><span class="ln w3"></span><span class="ln w2"></span>
+              <span class="seal">PDF assinado</span>
+            </div>
+          </div>
         </div>
 
         <div class="chips rv">
-          <span class="chip">Receituário</span>
-          <span class="chip">Pedido de exames</span>
-          <span class="chip">Atestado</span>
-          <span class="chip">Laudo</span>
-          <span class="chip">Declaração</span>
-          <span class="chip">Risco perioperatório</span>
+          <div class="chip"><b>Receituário</b><span>Texto livre ou formulário, com aviso de alergia.</span></div>
+          <div class="chip"><b>Pedido de exames</b><span>Exames, urgência e justificativa clínica.</span></div>
+          <div class="chip"><b>Atestado</b><span>Afastamento. CID só com autorização do paciente.</span></div>
+          <div class="chip"><b>Laudo</b><span>Descrição, conclusão e recomendações.</span></div>
+          <div class="chip"><b>Declaração</b><span>Data, horário do atendimento e finalidade.</span></div>
+          <div class="chip"><b>Risco perioperatório</b><span>Cardiologia com escores RCRI e AUB-HAS2.</span></div>
         </div>
 
         <div class="panel rv">
@@ -304,9 +345,16 @@
     <!-- PACIENTE -->
     <section id="paciente">
       <div class="wrap">
-        <div class="head rv">
+        <div class="head head--split rv">
+          <div class="head-txt">
           <span class="eyebrow">O paciente</span>
           <h2 class="big max-12ch">No celular, sem complicação.</h2>
+          </div>
+          <div class="aside aside-dev" aria-hidden="true">
+            <span class="dv dv-phone"><i></i><b>Android</b></span>
+            <span class="dv dv-phone"><i></i><b>iOS</b></span>
+            <span class="dv dv-web"><i></i><b>Navegador</b></span>
+          </div>
         </div>
 
         <div class="pat">
@@ -381,10 +429,16 @@
     <!-- PERFIS -->
     <section id="perfis">
       <div class="wrap">
-        <div class="head rv">
+        <div class="head head--split rv">
+          <div class="head-txt">
           <span class="eyebrow">Acessos</span>
           <h2 class="big max-12ch">Quatro perfis.</h2>
           <p class="lead">Cada pessoa vê e executa só o que o perfil permite. Apenas o administrador troca o perfil de uma conta.</p>
+          </div>
+          <div class="aside aside-ppl" aria-hidden="true">
+            <span class="av a1"><i></i></span><span class="av a2"><i></i></span><span class="av a3"><i></i></span><span class="av a4"><i></i></span>
+            <p><b>4</b> perfis<br>1 conta por pessoa</p>
+          </div>
         </div>
 
         <div class="roles">
@@ -411,10 +465,18 @@
     <!-- INDICADORES -->
     <section class="sec-tight">
       <div class="wrap">
-        <div class="head rv">
+        <div class="head head--split rv">
+          <div class="head-txt">
           <span class="eyebrow">Resultados</span>
           <h2 class="big max-14ch">Três indicadores para medir.</h2>
           <p class="lead">O ConsultSafe ainda não tem resultados publicados de uso em clínicas. A implantação começa por uma linha de base, medida antes e depois com o mesmo método.</p>
+          </div>
+          <div class="aside aside-meas" aria-hidden="true">
+            <div class="mb"><span>Taxa de faltas</span><i class="b1"></i><i class="b2"></i></div>
+            <div class="mb"><span>Registro por consulta</span><i class="b1 s"></i><i class="b2 s"></i></div>
+            <div class="mb"><span>Espera na recepção</span><i class="b1 m"></i><i class="b2 m"></i></div>
+            <p class="mk"><b></b>Antes <b class="d"></b>Depois (a medir)</p>
+          </div>
         </div>
 
         <div class="meas">
@@ -453,7 +515,10 @@
   <!-- RODAPÉ -->
   <footer class="end" id="contato">
     <div class="wrap">
-      <h2>Menos tempo com sistemas, <span class="o">mais tempo com o paciente.</span></h2>
+      <div class="end-top">
+        <h2>Menos tempo com sistemas, <span class="o">mais tempo com o paciente.</span></h2>
+        <div class="end-mark" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><img src="assets/simbolo-medsafe.png" alt="" width="173" height="147"></div>
+      </div>
       <div class="cta">
         <a class="btn btn--cta" href="https://wa.me/5586998079236?text=Ol%C3%A1!%20Gostaria%20de%20conhecer%20o%20ConsultSafe%20para%20minha%20cl%C3%ADnica%2Fconsult%C3%B3rio." target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
@@ -481,12 +546,12 @@
 
       <div class="foot">
         <div>
-          <img src="assets/logo-consultsafe-branco.png" alt="ConsultSafe" width="163" height="28"><br>
-          Gestão do atendimento para clínicas e consultórios.
+          <img src="assets/logo-consultsafe-branco.png" alt="ConsultSafe" width="163" height="28">
+          <p>Gestão do atendimento para clínicas e consultórios.</p>
         </div>
         <div>
-          ConsultSafe é uma solução Medsafe<br>
-          © 2026 Medsafe
+          <p>ConsultSafe é uma solução Medsafe</p>
+          <p>© 2026 Medsafe</p>
         </div>
       </div>
     </div>
