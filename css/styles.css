@@ -727,33 +727,6 @@ h2.mid {
   font-weight: 600;
 }
 
-.steps-mini {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-}
-
-.steps-mini div {
-  background: var(--white);
-  border-radius: 14px;
-  padding: 12px;
-  font-size: 13px;
-  line-height: 1.25;
-  font-weight: 500;
-}
-
-.steps-mini div b {
-  display: block;
-  color: var(--orange-d);
-  font-size: 12px;
-  margin-bottom: 6px;
-}
-
-.steps-mini div.on {
-  background: var(--navy);
-  color: var(--white);
-}
-
 .sig {
   display: flex;
   align-items: center;
@@ -966,25 +939,38 @@ h2.mid {
 
 /* ---------- Documentos e ICP-Brasil ---------- */
 .chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
   margin-top: 8px;
 }
 
 .chip {
   background: var(--white);
-  border-radius: 40px;
-  padding: 14px 26px;
-  font-size: clamp(18px, 2vw, 26px);
+  border-radius: 24px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.chip b {
+  font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.02em;
-  transition: transform 0.2s ease, background 0.2s ease;
+  color: var(--navy);
+}
+
+.chip span {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--muted);
 }
 
 .chip:hover {
   transform: translateY(-4px);
-  background: var(--orange);
+  background: var(--cream);
 }
 
 .sec-doc .panel {
@@ -1339,7 +1325,11 @@ h2.mid {
 
 .foot img {
   height: 28px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
+}
+
+.foot p + p {
+  margin-top: 4px;
 }
 
 details {
@@ -1349,9 +1339,18 @@ details {
 }
 
 summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 2px;
+  border-radius: 8px;
   cursor: pointer;
   color: #c5d2ee;
   font-weight: 500;
+}
+
+summary:focus:not(:focus-visible) {
+  outline: none;
 }
 
 details ol {
@@ -1411,7 +1410,8 @@ details ol {
     min-height: 0;
   }
 
-  .roles {
+  .roles,
+  .chips {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -1456,11 +1456,8 @@ details ol {
     border-radius: 0 0 36px 36px;
   }
 
-  .steps-mini {
-    grid-template-columns: 1fr 1fr;
-  }
-
   .roles,
+  .chips,
   .panel ol {
     grid-template-columns: 1fr;
   }
