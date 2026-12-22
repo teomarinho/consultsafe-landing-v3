@@ -1784,11 +1784,10 @@ details ol {
     background: var(--navy);
     color: var(--white);
     border-radius: 999px;
-    padding: 10px 20px 10px 14px;
+    padding: 12px 22px;
     box-shadow: 0 0 0 8px var(--white);
     white-space: nowrap;
   }
-  .hub-core img { width: 28px; height: auto; }
   .hub-core b { font-size: 15px; font-weight: 600; }
 
   /* resposta (seção escura) */
@@ -1822,13 +1821,13 @@ details ol {
   .aside-flow li.done i::after {
     content: "";
     position: absolute;
-    left: 7px;
-    top: 4px;
+    left: 50%;
+    top: 46%;
     width: 5px;
     height: 10px;
     border: solid var(--navy);
     border-width: 0 2.5px 2.5px 0;
-    transform: rotate(40deg);
+    transform: translate(-50%, -50%) rotate(40deg);
   }
 
   /* fluxo da IA */
@@ -1883,7 +1882,7 @@ details ol {
   .ln.w1 { width: 92%; }
   .ln.w2 { width: 70%; }
   .ln.w3 { width: 82%; }
-  .seal {
+  .sheet-seal {
     position: absolute;
     right: 18px;
     bottom: 18px;
