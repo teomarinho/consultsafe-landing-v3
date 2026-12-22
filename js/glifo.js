@@ -15,6 +15,7 @@
     const edge = gx === 0 || ROWS[gy][gx - 1] !== "1" || gx === 45 || ROWS[gy][gx + 1] !== "1" ||
       gy === 0 || ROWS[gy - 1][gx] !== "1" || gy === 59 || ROWS[gy + 1][gx] !== "1";
     if (edge) for (const z of [-DEPTH / 2, -DEPTH / 6, DEPTH / 6]) pts.push([x, y, z, 2, gx, gy]);
+    for (const z of [-DEPTH / 4, 0, DEPTH / 4]) pts.push([x, y, z, 3, gx, gy]);
   }
   const EKG = [[10, 62], [27, 62], [35, 49], [44, 79], [53, 43], [61, 62], [81, 62]]
     .map(([px, py]) => [(px - 45) / 60, (59 - py) / 60]);
@@ -43,7 +44,7 @@
     let W = 0, H = 0, DPR = 1, visible = false, raf = 0;
     let dragRy = 0, dragRx = 0, dragging = false, lx = 0, ly = 0;
     const resize = () => {
-      DPR = Math.min(2, devicePixelRatio || 1);
+      DPR = Math.min(1.5, devicePixelRatio || 1);
       W = cv.clientWidth; H = cv.clientHeight;
       cv.width = Math.max(1, W * DPR); cv.height = Math.max(1, H * DPR);
     };
@@ -60,13 +61,13 @@
     cv.addEventListener("pointerup", endDrag); cv.addEventListener("pointercancel", endDrag);
 
     function draw(now) {
-      const t = (now / 4000) % 1, phase = t * 2 * Math.PI;
-      if (!dragging) { dragRy *= 0.94; dragRx *= 0.94; }
-      const ry = Math.sin(phase) * 0.62 + dragRy;
-      const rx = Math.sin(phase * 2 + 0.6) * 0.09 + dragRx;
-      const size = Math.min(W, H), scale = size * 0.4 * (1 + Math.sin(phase * 2) * 0.012);
-      const cx = W / 2, cy = H * 0.5 + Math.sin(phase * 2) * size * 0.012;
-      const sweep = -0.95 + ((t * 2) % 1) * 1.9;
+      const t = (now / 6000) % 1, phase = t * 2 * Math.PI;
+      if (!dragging) { dragRy *= 0.96; dragRx *= 0.96; }
+      const ry = Math.sin(phase) * 0.42 + dragRy;
+      const rx = Math.sin(phase + 0.6) * 0.05 + dragRx;
+      const size = Math.min(W, H), scale = size * 0.4 * (1 + Math.sin(phase) * 0.006);
+      const cx = W / 2, cy = H * 0.5 + Math.sin(phase) * size * 0.008;
+      const sweep = -0.95 + t * 1.9;
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       ctx.clearRect(0, 0, W, H);
       const light = Math.max(0, -0.45 * Math.sin(ry) + 0.85 * Math.cos(ry) * Math.cos(rx));
@@ -75,16 +76,16 @@
         return { z2, sx, sy, x, z, kind, gx, gy };
       }).sort((a, b) => a.z2 - b.z2);
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.font = "700 " + Math.max(8, scale * 0.055) + "px ui-monospace,Menlo,Consolas,monospace";
+      ctx.font = "700 " + Math.max(8, scale * 0.06) + "px ui-monospace,Menlo,Consolas,monospace";
       for (const it of items) {
         const h = hash01(it.gx, it.gy, it.kind); let col, ch;
         if (it.kind === 0) {
-          const band = Math.exp(-((it.x - sweep) ** 2) / 0.018);
-          const b = 0.58 + 0.5 * light + band * 0.4;
+          const band = Math.exp(-((it.x - sweep) ** 2) / 0.05);
+          const b = 0.58 + 0.5 * light + band * 0.25 + (h - 0.5) * 0.08;
           col = band > 0.55 ? lerp([125, 180, 250], [125, 211, 252], Math.min(1, b)) : lerp([125, 180, 250], [255, 255, 255], b);
-          ch = b > 0.62 ? FRONT[Math.min(FRONT.length - 1, Math.floor(h * FRONT.length))] : (h > 0.4 ? "+" : "=");
-        } else if (it.kind === 1) { col = "rgb(30,58,138)"; ch = h > 0.5 ? ":" : "."; }
-        else { const tt = (it.z + DEPTH / 2) / DEPTH; col = lerp([18, 48, 120], [59, 130, 246], tt * (0.5 + 0.5 * light)); ch = h > 0.45 ? "#" : "%"; }
+          ch = "I";
+        } else if (it.kind === 1 || it.kind === 3) { col = "rgb(22,52,128)"; ch = "I"; }
+        else { const tt = (it.z + DEPTH / 2) / DEPTH; col = lerp([18, 48, 120], [59, 130, 246], tt * (0.5 + 0.5 * light)); ch = "I"; }
         ctx.fillStyle = col; ctx.fillText(ch, it.sx, it.sy);
       }
       const head = ((t * 1.15) % 1) * TOTAL * 1.25 - TOTAL * 0.12;
@@ -93,8 +94,8 @@
         const [ex, ey] = ekgAt(dd);
         const [sx, sy] = project(ex, ey, DEPTH / 2 + 0.045, ry, rx, cx, cy, scale);
         ctx.fillStyle = k === 0 ? "rgb(255,214,165)" : lerp([120, 45, 5], [255, 138, 42], 1 - k / 27);
-        ctx.font = "700 " + Math.max(8, scale * (k === 0 ? 0.082 : 0.055)) + "px ui-monospace,Menlo,Consolas,monospace";
-        ctx.fillText(k < 3 ? "\u25CF" : "\u2022", sx, sy);
+        ctx.font = "700 " + Math.max(8, scale * (k === 0 ? 0.09 : 0.06)) + "px ui-monospace,Menlo,Consolas,monospace";
+        ctx.fillText("I", sx, sy);
       }
     }
     const loop = (now) => { draw(now); raf = visible && !reduced ? requestAnimationFrame(loop) : 0; };
