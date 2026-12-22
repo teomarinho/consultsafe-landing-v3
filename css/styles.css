@@ -2061,3 +2061,20 @@ details ol {
 }
 .ia-tags { display: none; }
 @media (min-width: 1001px) { .ia-tags { display: flex; } }
+
+/* ---------- Isotipo 3D no rodapé (desktop) ---------- */
+.glifo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+@media (min-width: 1001px) {
+  .end-mark {
+    background: radial-gradient(60% 60% at 50% 45%, #0d2560 0%, rgba(13, 37, 96, 0) 100%);
+    border-radius: 50%;
+    max-width: 340px;
+  }
+  .end-mark .ring { display: none; }
+}
