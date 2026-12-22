@@ -2083,3 +2083,81 @@ details ol {
   }
   .end-mark .ring { display: none; }
 }
+
+/* ---------- Marcadores e caixas de status (acabamento) ---------- */
+@media (min-width: 1001px) {
+  .aside-resp,
+  .aside-flow {
+    border-radius: 36px;
+    padding: 28px;
+  }
+  .aside-resp ul,
+  .aside-flow ol {
+    gap: 12px;
+  }
+  .aside-resp li,
+  .aside-flow li {
+    min-height: 60px;
+    padding: 0 20px 0 16px;
+    border-radius: 24px;
+    gap: 14px;
+    line-height: 1.2;
+  }
+  .aside-resp li i,
+  .aside-flow li i {
+    flex: none;
+    box-sizing: border-box;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: block;
+    position: relative;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 16px 16px;
+  }
+  .aside-resp li i::after,
+  .aside-flow li i::after,
+  .aside-flow li.done i::after {
+    content: none;
+    display: none;
+  }
+  .aside-resp li i {
+    background-color: var(--orange);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23071436' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  }
+  .aside-flow li {
+    justify-content: flex-start;
+  }
+  .aside-flow li em {
+    margin-left: auto;
+    font-style: normal;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.75);
+    color: var(--navy);
+    white-space: nowrap;
+  }
+  .aside-flow li i {
+    background-color: transparent;
+    border: 2.5px solid #b9c5e2;
+  }
+  .aside-flow li.done i {
+    background-color: var(--navy);
+    border-color: var(--navy);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E");
+  }
+  .aside-flow li.now i {
+    background-color: var(--orange);
+    border-color: var(--orange);
+    box-shadow: 0 0 0 5px rgba(252, 170, 71, 0.28);
+    background-image: radial-gradient(circle, var(--white) 0 3.5px, transparent 4px);
+  }
+  .aside-flow li:not(.done):not(.now) em {
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--muted);
+  }
+}
