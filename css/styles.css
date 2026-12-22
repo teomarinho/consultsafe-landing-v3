@@ -71,6 +71,17 @@ figure {
   margin: 0;
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
 ul,
 ol {
   padding: 0;
@@ -325,7 +336,7 @@ a {
 .hero-card {
   background: var(--sky);
   color: var(--navy);
-  border-radius: 32px 32px 0 0;
+  border-radius: 36px 36px 0 0;
   padding: 22px 22px 0;
   transition: transform 0.4s ease;
 }
@@ -348,7 +359,7 @@ a {
 }
 
 .hero-card img {
-  border-radius: 18px 18px 0 0;
+  border-radius: 14px 14px 0 0;
   width: 100%;
 }
 
@@ -1174,7 +1185,7 @@ h2.mid {
 }
 
 .pront .shot img {
-  border-radius: 14px;
+  border-radius: 12px;
 }
 
 /* ---------- Perfis de acesso ---------- */
